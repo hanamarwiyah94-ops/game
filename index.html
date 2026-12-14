@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mari belajar bersama Hanadulset — Adjektive (Netzwerk neu A2 S. 67)</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #141824;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .stage-box {
+      width: 100%;
+      max-width: 820px;
+      background: #1e2538;
+      border: 2px solid #334155;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: #db2777;
+      color: #fdf2f8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .timer-pill {
+      background: #0f172a;
+      border: 1px solid #475569;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .canvas-wrap {
+      position: relative;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 58%, #dcfce7 58%, #bbf7d0 100%);
+      border-radius: 14px;
+      overflow: hidden;
+      height: 360px;
+    }
+    svg { width: 100%; height: 100%; display: block; }
+    .caption-card {
+      margin-top: 14px;
+      background: #0f172a;
+      border-left: 5px solid #f472b6;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .de-line {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 6px 0;
+      color: #ffffff;
+    }
+    .ending-highlight {
+      color: #facc15;
+      background: rgba(250, 204, 21, 0.16);
+      padding: 1px 6px;
+      border-radius: 6px;
+      border-bottom: 2px solid #facc15;
+    }
+    .rule-note {
+      margin: 0;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    button {
+      background: #ec4899;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #db2777; }
+    button.secondary { background: #334155; }
+    button.secondary:hover { background: #475569; }
+    .progress-track {
+      flex: 1;
+      min-width: 160px;
+      height: 8px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #f472b6;
+      transition: width 0.25s linear;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-box">
+    <div class="top-bar">
+      <span class="badge">Mari belajar bersama Hanadulset • A2 S. 67</span>
+      <span class="timer-pill" id="sceneLabel">Adegan 1 / 6 • 00s</span>
+    </div>
+
+    <div class="canvas-wrap">
+      <svg viewBox="0 0 800 360" id="cartoonSvg">
+        <!-- Matahari -->
+        <circle cx="715" cy="60" r="30" fill="#facc15" />
+
+        <!-- Papan Kota Wiesbaden -->
+        <rect x="55" y="85" width="165" height="95" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+        <text x="137" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">WIESBADEN</text>
+        <text x="137" y="142" text-anchor="middle" font-size="12" fill="#334155">Abend-Programm</text>
+
+        <!-- Papan Objek di Tengah -->
+        <rect x="330" y="76" width="140" height="106" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5" />
+        <text id="propEmoji" x="400" y="128" text-anchor="middle" font-size="44">🎭</text>
+        <text id="propLabel" x="400" y="166" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">der Klassiker</text>
+
+        <!-- Karakter Utama: Hana (Imut, Rambut Bob) -->
+        <g id="hanaChar" transform="translate(205, 224)">
+          <!-- Rambut Bob Belakang -->
+          <path d="M -25 -46 Q 0 -72 25 -46 L 28 -16 Q 22 -10 16 -14 L 14 -36 L -14 -36 L -16 -14 Q -22 -10 -28 -16 Z" fill="#3b2314" />
+          <!-- Baju / Sweater Imut -->
+          <rect x="-19" y="-12" width="38" height="46" rx="11" fill="#f472b6" stroke="#9d174d" stroke-width="1.5" />
+          <!-- Wajah -->
+          <circle cx="0" cy="-35" r="20" fill="#ffe4d6" stroke="#7c2d12" stroke-width="1.8" />
+          <!-- Poni Bob -->
+          <path d="M -19 -39 Q 0 -51 19 -39 L 18 -46 Q 0 -58 -18 -46 Z" fill="#3b2314" />
+          <!-- Pipi Merona -->
+          <ellipse cx="-11" cy="-30" rx="4" ry="2.2" fill="#fb7185" opacity="0.6" />
+          <ellipse cx="11" cy="-30" rx="4" ry="2.2" fill="#fb7185" opacity="0.6" />
+          <!-- Mata -->
+          <circle cx="-7" cy="-35" r="2.6" fill="#1e293b" />
+          <circle cx="7" cy="-35" r="2.6" fill="#1e293b" />
+          <circle cx="-6.2" cy="-35.8" r="0.9" fill="#ffffff" />
+          <circle cx="7.8" cy="-35.8" r="0.9" fill="#ffffff" />
+          <!-- Senyum -->
+          <path d="M -5 -27 Q 0 -22 5 -27" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round" />
+          <!-- Label Nama -->
+          <text x="0" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Hana (Hanadulset)</text>
+        </g>
+
+        <!-- Karakter Teman / Pasangan -->
+        <g id="partnerChar" transform="translate(605, 224)">
+          <circle cx="0" cy="-35" r="19" fill="#ffedd5" stroke="#7c2d12" stroke-width="1.8" />
+          <path d="M -19 -40 Q 0 -58 19 -40 Z" fill="#334155" />
+          <circle cx="-6" cy="-35" r="2.4" fill="#1e293b" />
+          <circle cx="6" cy="-35" r="2.4" fill="#1e293b" />
+          <path d="M -5 -27 Q 0 -23 5 -27" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round" />
+          <rect x="-18" y="-12" width="36" height="46" rx="10" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5" />
+          <text x="0" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Freund/in</text>
+        </g>
+
+        <!-- Bubble Dialog -->
+        <rect x="215" y="18" width="370" height="42" rx="12" fill="#0f172a" opacity="0.93" />
+        <text id="bubbleText" x="400" y="44" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">
+          Das ist ein bekannt-er Klassiker!
+        </text>
+      </svg>
+    </div>
+
+    <div class="caption-card">
+      <p class="de-line" id="germanCaption">
+        Das ist ein bekannt<span class="ending-highlight">er</span> Klassiker.
+      </p>
+      <p class="rule-note" id="ruleCaption">
+        Nominativ Maskulin (der Klassiker) + unbestimmter Artikel (ein) → adjektiva berakhiran <b>-er</b>.
+      </p>
+    </div>
+
+    <div class="controls">
+      <button id="toggleBtn">Pause</button>
+      <button class="secondary" id="restartBtn">Ulangi (60s)</button>
+      <button class="secondary" id="nextBtn">Adegan Berikutnya →</button>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const scenes = [
+      {
+        duration: 10000,
+        emoji: "🎭",
+        prop: "der Klassiker",
+        bubble: "Das ist ein bekannt-er Klassiker!",
+        deHtml: 'Das ist ein bekannt<span class="ending-highlight">er</span> Klassiker.',
+        rule: "Nominativ Maskulin (der) + ein → akhiran -er (menandai genus maskulin karena 'ein' tidak berakhiran)."
+      },
+      {
+        duration: 10000,
+        emoji: "🏋️",
+        prop: "das Studio",
+        bubble: "Fit plus ist ein modern-es Studio.",
+        deHtml: 'Fit plus ist ein modern<span class="ending-highlight">es</span> Studio.',
+        rule: "Nominativ Neutrum (das) + ein → akhiran -es."
+      },
+      {
+        duration: 10000,
+        emoji: "🎤",
+        prop: "eine Sängerin",
+        bubble: "Namika ist eine groß-e Sängerin.",
+        deHtml: 'Namika ist eine groß<span class="ending-highlight">e</span> Sängerin.',
+        rule: "Nominativ Feminin (die → eine) → akhiran -e."
+      },
+      {
+        duration: 10000,
+        emoji: "🌆",
+        prop: "einen Abend",
+        bubble: "Wir planen ein-en schön-en Abend!",
+        deHtml: 'Wir planen ein<span class="ending-highlight">en</span> schön<span class="ending-highlight">en</span> Abend.',
+        rule: "Akkusativ Maskulin (den → einen) → akhiran -en."
+      },
+      {
+        duration: 10000,
+        emoji: "📌",
+        prop: "einem Thema",
+        bubble: "Zu ein-em aktuell-en Thema...",
+        deHtml: 'Zu ein<span class="ending-highlight">em</span> aktuell<span class="ending-highlight">en</span> Thema.',
+        rule: "Dativ Neutrum (dem → einem) → akhiran -en."
+      },
+      {
+        duration: 10000,
+        emoji: "👥",
+        prop: "Plural (keine/meine)",
+        bubble: "Keine groß-en Probleme, meine nett-en Freunde!",
+        deHtml: 'Keine groß<span class="ending-highlight">en</span> Probleme & meine nett<span class="ending-highlight">en</span> Freunde.',
+        rule: "Bentuk Plural setelah artikel (keine / meine) → selalu berakhiran -en."
+      }
+    ];
+
+    let currentIndex = 0;
+    let elapsed = 0;
+    let isPlaying = true;
+    let lastTick = performance.now();
+
+    const totalDuration = scenes.reduce((sum, s) => sum + s.duration, 0);
+    const sceneLabel = document.getElementById("sceneLabel");
+    const propEmoji = document.getElementById("propEmoji");
+    const propLabel = document.getElementById("propLabel");
+    const bubbleText = document.getElementById("bubbleText");
+    const germanCaption = document.getElementById("germanCaption");
+    const ruleCaption = document.getElementById("ruleCaption");
+    const progressBar = document.getElementById("progressBar");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const hanaChar = document.getElementById("hanaChar");
+
+    function renderScene(idx) {
+      const s = scenes[idx];
+      propEmoji.textContent = s.emoji;
+      propLabel.textContent = s.prop;
+      bubbleText.textContent = s.bubble;
+      germanCaption.innerHTML = s.deHtml;
+      ruleCaption.innerHTML = s.rule;
+    }
+
+    function loop(now) {
+      const dt = now - lastTick;
+      lastTick = now;
+
+      if (isPlaying) {
+        elapsed = Math.min(elapsed + dt, totalDuration);
+        let acc = 0;
+        let idx = 0;
+        for (let i = 0; i < scenes.length; i++) {
+          if (elapsed < acc + scenes[i].duration || i === scenes.length - 1) {
+            idx = i;
+            break;
+          }
+          acc += scenes[i].duration;
+        }
+        if (idx !== currentIndex) {
+          currentIndex = idx;
+          renderScene(currentIndex);
+        }
+
+        // Gerakan memantul halus khas karakter kartun
+        const bounce = Math.sin(now / 260) * 3;
+        hanaChar.setAttribute("transform", `translate(205, ${(224 + bounce).toFixed(1)})`);
+
+        const sec = Math.floor(elapsed / 1000);
+        sceneLabel.textContent = `Adegan ${currentIndex + 1} / ${scenes.length} • ${String(sec).padStart(2, "0")}s`;
+        progressBar.style.width = `${(elapsed / totalDuration) * 100}%`;
+      }
+      requestAnimationFrame(loop);
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      toggleBtn.textContent = isPlaying ? "Pause" : "Play";
+    });
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      elapsed = 0;
+      currentIndex = 0;
+      isPlaying = true;
+      toggleBtn.textContent = "Pause";
+      renderScene(0);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      let acc = 0;
+      for (let i = 0; i <= currentIndex; i++) acc += scenes[i].duration;
+      elapsed = Math.min(acc, totalDuration);
+      const nextIdx = Math.min(currentIndex + 1, scenes.length - 1);
+      currentIndex = nextIdx;
+      renderScene(currentIndex);
+    });
+
+    renderScene(0);
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
